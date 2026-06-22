@@ -268,17 +268,38 @@ export default function Navbar() {
       {/* Floating Left Social Bar (Desktop Only) */}
       <div className="fixed left-6 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col items-center gap-4 bg-transparent select-none">
         <div className="w-1.5 h-1.5 rounded-full bg-black shadow-[0_0_8px_rgba(0,0,0,0.25)] animate-pulse" />
+        {portfolioData.personalInfo.socials.github && (
+          <a href={portfolioData.personalInfo.socials.github} target="_blank" rel="noopener noreferrer" className="group relative flex items-center justify-center w-7 h-7 rounded-full text-zinc-400 hover:text-black hover:bg-zinc-100 hover:scale-125 transition-all duration-200">
+            <Github size={14} />
+            <span className="absolute left-8 top-1/2 -translate-y-1/2 px-2 py-0.5 bg-black text-white text-[9px] font-mono tracking-wider rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">GitHub</span>
+          </a>
+        )}
+        {portfolioData.personalInfo.socials.linkedin && (
+          <a href={portfolioData.personalInfo.socials.linkedin} target="_blank" rel="noopener noreferrer" className="group relative flex items-center justify-center w-7 h-7 rounded-full text-zinc-400 hover:text-black hover:bg-zinc-100 hover:scale-125 transition-all duration-200">
+            <Linkedin size={14} />
+            <span className="absolute left-8 top-1/2 -translate-y-1/2 px-2 py-0.5 bg-black text-white text-[9px] font-mono tracking-wider rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">LinkedIn</span>
+          </a>
+        )}
+        {portfolioData.personalInfo.socials.facebook && (
+          <a href={portfolioData.personalInfo.socials.facebook} target="_blank" rel="noopener noreferrer" className="group relative flex items-center justify-center w-7 h-7 rounded-full text-zinc-400 hover:text-black hover:bg-zinc-100 hover:scale-125 transition-all duration-200">
+            <Facebook size={14} />
+            <span className="absolute left-8 top-1/2 -translate-y-1/2 px-2 py-0.5 bg-black text-white text-[9px] font-mono tracking-wider rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">Facebook</span>
+          </a>
+        )}
         {portfolioData.personalInfo.socials.telegram && (
-          <a href={portfolioData.personalInfo.socials.telegram} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-black transition-colors">
+          <a href={portfolioData.personalInfo.socials.telegram} target="_blank" rel="noopener noreferrer" className="group relative flex items-center justify-center w-7 h-7 rounded-full text-zinc-400 hover:text-black hover:bg-zinc-100 hover:scale-125 transition-all duration-200">
             <Telegram size={14} className="stroke-current" />
+            <span className="absolute left-8 top-1/2 -translate-y-1/2 px-2 py-0.5 bg-black text-white text-[9px] font-mono tracking-wider rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">Telegram</span>
           </a>
         )}
         {portfolioData.personalInfo.socials.discord && (
-          <a href={portfolioData.personalInfo.socials.discord} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-black transition-colors">
+          <a href={portfolioData.personalInfo.socials.discord} target="_blank" rel="noopener noreferrer" className="group relative flex items-center justify-center w-7 h-7 rounded-full text-zinc-400 hover:text-black hover:bg-zinc-100 hover:scale-125 transition-all duration-200">
             <Discord size={14} className="fill-current" />
+            <span className="absolute left-8 top-1/2 -translate-y-1/2 px-2 py-0.5 bg-black text-white text-[9px] font-mono tracking-wider rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">Discord</span>
           </a>
         )}
-        <div className="w-px h-12 bg-zinc-200" />
+        <div className="w-px h-6 bg-zinc-200" />
+        <span className="text-[9px] font-mono tracking-[0.2em] uppercase text-zinc-300 hover:text-black -rotate-90 whitespace-nowrap mt-2 transition-colors duration-200 cursor-default">SOCIAL</span>
       </div>
     </>
   );
