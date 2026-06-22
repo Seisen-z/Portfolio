@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Github, Linkedin, Twitter, Facebook, XIcon, Telegram, Discord } from "./icons";
+import { Github, Linkedin, Twitter, Facebook, Telegram, Discord } from "./icons";
 import { portfolioData } from "@/data/portfolio";
 
 const navLinks = [
@@ -265,61 +265,20 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* Floating Left Community Bar (Desktop Only) */}
-      <div className="fixed left-6 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col items-center bg-transparent select-none py-6 w-10">
-        {/* Pulsing Black Indicator */}
-        <div className="w-1.5 h-1.5 rounded-full bg-black shadow-[0_0_8px_rgba(0,0,0,0.25)] animate-pulse mb-6" />
-        
-        {/* Rotated Container */}
-        <div 
-          className="flex flex-row items-center gap-6 text-[10px] tracking-widest font-mono font-bold text-zinc-500" 
-          style={{ 
-            writingMode: "vertical-lr", 
-            transform: "rotate(180deg)" 
-          }}
-        >
-          <span className="text-zinc-400 font-normal">COMMUNITY</span>
-          
-          {portfolioData.personalInfo.socials.twitter && (
-            <a
-              href={portfolioData.personalInfo.socials.twitter}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-black transition-colors uppercase text-zinc-700"
-            >
-              <XIcon size={10} className="fill-current text-zinc-700 hover:text-black" />
-              <span>X</span>
-            </a>
-          )}
-          
-          <span className="text-zinc-300">/</span>
-
-          {portfolioData.personalInfo.socials.telegram && (
-            <a
-              href={portfolioData.personalInfo.socials.telegram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-black transition-colors uppercase text-zinc-700"
-            >
-              <Telegram size={10} className="stroke-current text-zinc-700 hover:text-black" />
-              <span>TELEGRAM</span>
-            </a>
-          )}
-
-          <span className="text-zinc-300">/</span>
-
-          {portfolioData.personalInfo.socials.discord && (
-            <a
-              href={portfolioData.personalInfo.socials.discord}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-black transition-colors uppercase text-zinc-700"
-            >
-              <Discord size={11} className="fill-current text-zinc-700 hover:text-black" />
-              <span>DISCORD</span>
-            </a>
-          )}
-        </div>
+      {/* Floating Left Social Bar (Desktop Only) */}
+      <div className="fixed left-6 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col items-center gap-4 bg-transparent select-none">
+        <div className="w-1.5 h-1.5 rounded-full bg-black shadow-[0_0_8px_rgba(0,0,0,0.25)] animate-pulse" />
+        {portfolioData.personalInfo.socials.telegram && (
+          <a href={portfolioData.personalInfo.socials.telegram} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-black transition-colors">
+            <Telegram size={14} className="stroke-current" />
+          </a>
+        )}
+        {portfolioData.personalInfo.socials.discord && (
+          <a href={portfolioData.personalInfo.socials.discord} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-black transition-colors">
+            <Discord size={14} className="fill-current" />
+          </a>
+        )}
+        <div className="w-px h-12 bg-zinc-200" />
       </div>
     </>
   );

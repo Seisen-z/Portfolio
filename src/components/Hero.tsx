@@ -157,7 +157,7 @@ export default function Hero() {
                 fill
                 priority
                 sizes="(max-w-768px) 100vw, 33vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter grayscale hover:grayscale-0"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
 
               {/* Decorative Corner Overlays */}

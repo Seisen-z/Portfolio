@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
-import { Github, Linkedin, Twitter, Facebook } from "./icons";
+import { Github, Linkedin, Facebook } from "./icons";
 import { portfolioData } from "@/data/portfolio";
 
 export default function Contact() {
@@ -126,58 +126,6 @@ export default function Contact() {
               )}
             </div>
 
-            {/* Social profiles list */}
-            <div className="space-y-4">
-              <p className="text-xs font-mono tracking-widest text-zinc-400 uppercase">
-                SOCIAL_NETWORKS
-              </p>
-              <div className="flex items-center gap-4">
-                {socials.github && (
-                  <a
-                    href={socials.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 bg-white border border-zinc-200 rounded-full flex items-center justify-center text-zinc-500 hover:text-black hover:border-black transition-all duration-300"
-                    aria-label="GitHub Profile"
-                  >
-                    <Github size={18} />
-                  </a>
-                )}
-                {socials.linkedin && (
-                  <a
-                    href={socials.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 bg-white border border-zinc-200 rounded-full flex items-center justify-center text-zinc-500 hover:text-black hover:border-black transition-all duration-300"
-                    aria-label="LinkedIn Profile"
-                  >
-                    <Linkedin size={18} />
-                  </a>
-                )}
-                {socials.twitter && (
-                  <a
-                    href={socials.twitter}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 bg-white border border-zinc-200 rounded-full flex items-center justify-center text-zinc-500 hover:text-black hover:border-black transition-all duration-300"
-                    aria-label="Twitter Profile"
-                  >
-                    <Twitter size={18} />
-                  </a>
-                )}
-                {socials.facebook && (
-                  <a
-                    href={socials.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 bg-white border border-zinc-200 rounded-full flex items-center justify-center text-zinc-500 hover:text-black hover:border-black transition-all duration-300"
-                    aria-label="Facebook Profile"
-                  >
-                    <Facebook size={18} />
-                  </a>
-                )}
-              </div>
-            </div>
           </div>
 
           {/* Right Column: Interactive Form */}

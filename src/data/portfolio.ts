@@ -74,15 +74,14 @@ export const portfolioData: PortfolioData = {
     tagline: "Building high-performance applications, interactive web spaces, and custom software logic.",
     bioShort: "Creative software engineer specializing in responsive web applications, custom Roblox scripting, and interactive layouts.",
     bioFull: "I am a full-stack engineer and software creator focused on building visual web spaces and custom automation tools. I build cross-platform desktop interfaces using Tauri and Rust, write custom UI frameworks for Roblox in Luau, and design modern, responsive React and Next.js websites. My work focuses on exploring new ideas, designing clean user flows, and shipping logic that works flawlessly.",
-    avatarUrl: "/images/portrait.png",
+    avatarUrl: "/images/prof1.png",
     resumeUrl: "/PONGOS_RESUME.pdf",
     socials: {
       github: "https://github.com/Seisen88",
       linkedin: "https://linkedin.com",
-      twitter: "https://twitter.com",
       facebook: "https://www.facebook.com/ZJAN04/",
-      telegram: "https://t.me/",
-      discord: "https://discord.gg/",
+      telegram: "https://t.me/Seisen88",
+      discord: "https://discord.com/users/seisen",
       email: "zandrixjanpongos46@gmail.com",
     },
     stats: [
