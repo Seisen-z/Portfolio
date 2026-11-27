@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { motion, Variants, AnimatePresence } from "framer-motion";
 import { ExternalLink, X, ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
 import { Github } from "./icons";
@@ -63,13 +62,13 @@ export default function AllProjects() {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Navigation / Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-12">
-          <Link
+          <a
             href="/"
             className="group flex items-center gap-2 text-sm font-semibold font-mono text-zinc-500 hover:text-black transition-colors"
           >
             <ArrowLeft size={16} className="transform group-hover:-translate-x-1 transition-transform" />
             <span>BACK_TO_HOME</span>
-          </Link>
+          </a>
           <div className="flex items-center gap-1 font-mono text-sm font-extrabold tracking-wider">
             <span className="text-[#FFCC00]">ZANDRIX</span>
             <span className="text-black">.DEV</span>
@@ -115,8 +114,8 @@ export default function AllProjects() {
                   src={project.imageUrl}
                   alt={project.title}
                   fill
-                  sizes="(max-w-768px) 100vw, 33vw"
-                  className="object-cover filter grayscale group-hover:grayscale-0 scale-100 group-hover:scale-[1.03] transition-all duration-700 ease-out"
+                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  className="object-cover object-top filter grayscale group-hover:grayscale-0 scale-100 group-hover:scale-[1.03] transition-all duration-700 ease-out"
                 />
                 
                 {/* View Gallery Badge on Hover */}
@@ -208,7 +207,7 @@ export default function AllProjects() {
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.95, y: 30, opacity: 0 }}
               transition={{ type: "spring", stiffness: 280, damping: 26 }}
-              className="relative w-full max-w-5xl bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl h-[75vh] md:h-[80vh] max-h-[700px]"
+              className="relative w-full max-w-5xl bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl max-h-[90dvh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               {(() => {
@@ -226,7 +225,7 @@ export default function AllProjects() {
                 const hasMultipleImages = galleryImages.length > 1;
 
                 return (
-                  <div className="relative w-full h-full overflow-hidden">
+                  <div className="relative w-full">
                     {/* Full-bleed Active Image Background */}
                     {galleryImages.length > 0 ? (
                       <AnimatePresence mode="wait">
@@ -236,13 +235,13 @@ export default function AllProjects() {
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0, scale: 0.98 }}
                           transition={{ duration: 0.4, ease: "easeInOut" }}
-                          className="absolute inset-0 w-full h-full"
+                          className="relative w-full h-[40vh] sm:h-[50vh] mt-16 bg-zinc-900"
                         >
                           <Image
                             src={galleryImages[activeImageIndex]}
                             alt={`${selectedProject.title} active slide`}
                             fill
-                            sizes="(max-w-1024px) 100vw, 80vw"
+                            sizes="(max-width: 1023px) 100vw, 80vw"
                             className="object-cover"
                             priority
                           />
@@ -255,7 +254,7 @@ export default function AllProjects() {
                     )}
 
                     {/* Subtle dark gradient overlay at the bottom and top for readability */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/50 pointer-events-none z-10" />
+                    <div className="hidden" />
 
                     {/* Top Left: Screenshot Count / Category Info */}
                     <div className="absolute top-6 left-6 z-40 font-mono text-[9px] md:text-[10px] tracking-widest text-zinc-300 uppercase bg-black/45 backdrop-blur-sm px-3.5 py-1.5 rounded-md border border-white/10 shadow-lg">
@@ -273,7 +272,7 @@ export default function AllProjects() {
 
                     {/* Floating Previews Stack (Desktop: Right Center Side) */}
                     {hasMultipleImages && (
-                      <div className="absolute right-8 top-1/2 -translate-y-1/2 hidden md:flex items-center z-30 select-none">
+                      <div className="hidden">
                         {inactiveImages.map((item, idx) => {
                           const isClickable = idx === 0;
                           return (
@@ -319,7 +318,7 @@ export default function AllProjects() {
 
                     {/* Floating Previews Stack (Mobile: Right Center Side) */}
                     {hasMultipleImages && (
-                      <div className="absolute right-4 top-1/2 -translate-y-1/2 flex md:hidden items-center z-30 select-none">
+                      <div className="hidden">
                         {inactiveImages.map((item, idx) => {
                           const isClickable = idx === 0;
                           return (
@@ -364,7 +363,7 @@ export default function AllProjects() {
                               (prev) => (prev - 1 + galleryImages.length) % galleryImages.length
                             )
                           }
-                          className="absolute left-6 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/40 hover:bg-white text-white hover:text-black border border-white/10 hover:border-white rounded-full flex items-center justify-center transition-all duration-300 backdrop-blur-md z-20 opacity-0 group-hover/carousel:opacity-100 cursor-pointer shadow-md"
+                          className="absolute left-6 top-[calc(20vh+4rem)] sm:top-[calc(25vh+4rem)] -translate-y-1/2 w-10 h-10 bg-black/40 hover:bg-white text-white hover:text-black border border-white/10 hover:border-white rounded-full flex items-center justify-center transition-all duration-300 backdrop-blur-md z-20 opacity-100 cursor-pointer shadow-md"
                           aria-label="Previous slide"
                         >
                           <ChevronLeft size={18} />
@@ -373,7 +372,7 @@ export default function AllProjects() {
                           onClick={() =>
                             setActiveImageIndex((prev) => (prev + 1) % galleryImages.length)
                           }
-                          className="absolute right-6 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/40 hover:bg-white text-white hover:text-black border border-white/10 hover:border-white rounded-full flex items-center justify-center transition-all duration-300 backdrop-blur-md z-20 opacity-0 group-hover/carousel:opacity-100 cursor-pointer shadow-md"
+                          className="absolute right-6 top-[calc(20vh+4rem)] sm:top-[calc(25vh+4rem)] -translate-y-1/2 w-10 h-10 bg-black/40 hover:bg-white text-white hover:text-black border border-white/10 hover:border-white rounded-full flex items-center justify-center transition-all duration-300 backdrop-blur-md z-20 opacity-100 cursor-pointer shadow-md"
                           aria-label="Next slide"
                         >
                           <ChevronRight size={18} />
@@ -382,7 +381,7 @@ export default function AllProjects() {
                     )}
 
                     {/* Floating Project Metadata (Bottom Right on Desktop, Bottom Left on Mobile) */}
-                    <div className="absolute bottom-6 left-6 right-6 md:left-auto md:right-8 md:bottom-8 z-30 flex flex-col items-start md:items-end text-left md:text-right max-w-sm md:max-w-xl pointer-events-auto space-y-4">
+                    <div className="relative p-6 sm:p-8 z-30 flex flex-col items-start text-left space-y-4">
                       {/* Title */}
                       <div className="space-y-1">
                         <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
@@ -396,7 +395,7 @@ export default function AllProjects() {
                       </p>
 
                       {/* Tech stack capsules */}
-                      <div className="flex flex-wrap gap-1.5 justify-start md:justify-end">
+                      <div className="flex flex-wrap gap-1.5 justify-start">
                         {selectedProject.techStack.map((tech, idx) => (
                           <span
                             key={idx}

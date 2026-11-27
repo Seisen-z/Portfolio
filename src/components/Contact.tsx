@@ -67,7 +67,7 @@ export default function Contact() {
             <div className="h-px bg-zinc-200 flex-grow" />
           </div>
           <h3 className="text-4xl md:text-5xl font-extrabold tracking-tight text-black">
-            Let's Talk Shop
+            Tell me what you want to build
           </h3>
         </div>
 
@@ -76,10 +76,10 @@ export default function Contact() {
           <div className="lg:col-span-5 flex flex-col justify-between space-y-12">
             <div className="space-y-6">
               <h4 className="text-2xl font-bold tracking-tight text-zinc-900">
-                Have a project or partnership in mind?
+                What should your website help people do?
               </h4>
               <p className="text-zinc-600 leading-relaxed text-base md:text-lg">
-                I'm currently accepting select freelance projects, agency contracts, and full-time technical opportunities. Drop a line, and let's construct something premium.
+                Tell me who your website is for and what you want them to be able to do. I'm open to freelance projects, contract work, and full-time developer roles.
               </p>
             </div>
 

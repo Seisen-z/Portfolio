@@ -48,7 +48,7 @@ export default function About() {
                 variants={itemVariants}
                 className="text-4xl md:text-5xl font-extrabold tracking-tight text-black"
               >
-                Fusing visual interface design with software logic.
+                Websites built around what people need.
               </motion.h3>
 
               <motion.div
@@ -90,7 +90,7 @@ export default function About() {
             >
               <span className="text-3xl text-zinc-400 font-serif leading-none">&ldquo;</span>
               <p className="text-sm italic text-zinc-600 leading-relaxed">
-                Design is not just what it looks like and feels like. Design is how it works. I strive to align software architecture directly with premium visual interfaces.
+                A project starts with a conversation about who it is for and what it needs to do. Client feedback helps me work through the details as it takes shape.
               </p>
             </motion.div>
           </div>
